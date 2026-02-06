@@ -22,3 +22,4 @@ storage:
   materials-path: uploads/materials
   submissions-path: uploads/submissions
   documents-path: uploads/documents
+  library-path: uploads/library

@@ -12,6 +12,7 @@ import FinanceDashboardPage from '../pages/FinanceDashboardPage.jsx'
 import TimetablePage from '../pages/TimetablePage.jsx'
 import NotificationsPage from '../pages/NotificationsPage.jsx'
 import DocumentsPage from '../pages/DocumentsPage.jsx'
+import LibraryPage from '../pages/LibraryPage.jsx'
 import ExamsPage from '../pages/ExamsPage.jsx'
 import TakeExamPage from '../pages/TakeExamPage.jsx'
 import ExamResultPage from '../pages/ExamResultPage.jsx'
@@ -45,6 +46,7 @@ export default function AppRoutes() {
         <Route path="/exams/:examId/take" element={<TakeExamPage />} />
         <Route path="/exams/:examId/result/:attemptId" element={<ExamResultPage />} />
         <Route path="/documents" element={<DocumentsPage />} />
+        <Route path="/library" element={<LibraryPage />} />
         <Route path="/admin" element={
           <ProtectedRoute roles={['ADMIN','SUPER_ADMIN']}>
             <AdminPage />

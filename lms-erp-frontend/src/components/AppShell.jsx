@@ -80,6 +80,7 @@ export default function AppShell({ title, children }) {
             </span>
           </NavLink>
           <NavLink className={({ isActive }) => `navItem ${isActive ? 'navItemActive' : ''}` } to="/documents">Documents</NavLink>
+          <NavLink className={({ isActive }) => `navItem ${isActive ? 'navItemActive' : ''}` } to="/library">Library</NavLink>
           {isStudent ? (
             <NavLink className={({ isActive }) => `navItem ${isActive ? 'navItemActive' : ''}` } to="/fees">Fees</NavLink>
           ) : null}

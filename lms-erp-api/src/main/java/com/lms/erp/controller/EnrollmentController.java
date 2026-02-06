@@ -26,9 +26,10 @@ public class EnrollmentController {
 
     @PostMapping("/courses/{courseId}")
     @PreAuthorize("hasAnyRole('STUDENT','ADMIN','SUPER_ADMIN')")
-    public ResponseEntity<Enrollment> enroll(@PathVariable Long courseId, Authentication authentication) {
+    public ResponseEntity<EnrollmentDto> enroll(@PathVariable Long courseId, Authentication authentication) {
         User me = userRepository.findByEmail(authentication.getName()).orElseThrow();
-        return ResponseEntity.ok(enrollmentService.enroll(me.getId(), courseId));
+        Enrollment e = enrollmentService.enroll(me.getId(), courseId);
+        return ResponseEntity.ok(EnrollmentDto.from(e));
     }
 
     @GetMapping("/me")
