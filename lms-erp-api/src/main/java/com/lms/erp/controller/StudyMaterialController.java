@@ -10,6 +10,7 @@ import com.lms.erp.repository.EnrollmentRepository;
 import com.lms.erp.repository.UserRepository;
 import com.lms.erp.service.NotificationService;
 import com.lms.erp.service.StudyMaterialService;
+import com.lms.erp.service.StudyMaterialService.StudyMaterialDto;
 import java.io.IOException;
 import java.net.MalformedURLException;
 import java.nio.file.Files;
@@ -50,7 +51,7 @@ public class StudyMaterialController {
 
     @GetMapping("/courses/{courseId}")
     @PreAuthorize("hasAnyRole('STUDENT','FACULTY','ADMIN','SUPER_ADMIN')")
-    public ResponseEntity<List<StudyMaterial>> list(@PathVariable Long courseId, Authentication authentication) {
+    public ResponseEntity<List<StudyMaterialDto>> list(@PathVariable Long courseId, Authentication authentication) {
         User me = userRepository.findByEmail(authentication.getName()).orElseThrow();
         Course course = courseRepository.findById(courseId).orElseThrow();
 
@@ -67,12 +68,12 @@ public class StudyMaterialController {
             return ResponseEntity.status(403).build();
         }
 
-        return ResponseEntity.ok(studyMaterialService.listByCourse(courseId));
+        return ResponseEntity.ok(studyMaterialService.listDtosByCourse(courseId));
     }
 
     @PostMapping("/courses/{courseId}/upload")
     @PreAuthorize("hasAnyRole('FACULTY','ADMIN','SUPER_ADMIN')")
-    public ResponseEntity<StudyMaterial> upload(
+    public ResponseEntity<StudyMaterialDto> upload(
             @PathVariable Long courseId,
             @RequestParam("title") String title,
             @RequestParam("file") MultipartFile file,
@@ -112,7 +113,7 @@ public class StudyMaterialController {
                 NotificationType.MATERIAL
         ));
 
-        return ResponseEntity.ok(saved);
+        return ResponseEntity.ok(StudyMaterialDto.from(saved));
     }
 
     @GetMapping("/{id}/download")

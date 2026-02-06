@@ -2,6 +2,7 @@ package com.lms.erp.controller;
 
 import com.lms.erp.model.Result;
 import com.lms.erp.service.ResultService;
+import com.lms.erp.service.ResultService.ResultDto;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -22,14 +23,14 @@ public class ResultController {
 
     @GetMapping
     @PreAuthorize("hasAnyRole('STUDENT','FACULTY','ADMIN','SUPER_ADMIN')")
-    public ResponseEntity<List<Result>> list() {
-        return ResponseEntity.ok(resultService.findAll());
+    public ResponseEntity<List<ResultDto>> list() {
+        return ResponseEntity.ok(resultService.findAllDtos());
     }
 
     @GetMapping("/{id}")
     @PreAuthorize("hasAnyRole('STUDENT','FACULTY','ADMIN','SUPER_ADMIN')")
-    public ResponseEntity<Result> get(@PathVariable Long id) {
-        return resultService.findById(id)
+    public ResponseEntity<ResultDto> get(@PathVariable Long id) {
+        return resultService.findDtoById(id)
                 .map(ResponseEntity::ok)
                 .orElseGet(() -> ResponseEntity.notFound().build());
     }

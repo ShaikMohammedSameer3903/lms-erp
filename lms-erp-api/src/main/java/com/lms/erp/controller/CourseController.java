@@ -36,7 +36,8 @@ public class CourseController {
 
     @PostMapping
     @PreAuthorize("hasAnyRole('FACULTY','ADMIN','SUPER_ADMIN')")
-    public ResponseEntity<Course> create(@RequestBody @NonNull Course course) {
-        return ResponseEntity.ok(courseService.create(course));
+    public ResponseEntity<CourseDto> create(@RequestBody @NonNull Course course) {
+        Course saved = courseService.create(course);
+        return ResponseEntity.ok(CourseDto.from(saved));
     }
 }

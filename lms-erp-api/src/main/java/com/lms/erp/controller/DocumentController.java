@@ -4,6 +4,7 @@ import com.lms.erp.model.Document;
 import com.lms.erp.model.User;
 import com.lms.erp.repository.UserRepository;
 import com.lms.erp.service.DocumentService;
+import com.lms.erp.service.DocumentService.DocumentDto;
 import java.io.IOException;
 import java.net.MalformedURLException;
 import java.nio.file.Files;
@@ -41,9 +42,9 @@ public class DocumentController {
 
     @GetMapping("/me")
     @PreAuthorize("hasAnyRole('STUDENT','FACULTY','ADMIN','FINANCE','SUPER_ADMIN')")
-    public ResponseEntity<List<Document>> myDocuments(Authentication authentication) {
+    public ResponseEntity<List<DocumentDto>> myDocuments(Authentication authentication) {
         User me = userRepository.findByEmail(authentication.getName()).orElseThrow();
-        return ResponseEntity.ok(documentService.listForUser(me.getId()));
+        return ResponseEntity.ok(documentService.listDtosForUser(me.getId()));
     }
 
     @PostMapping("/admin/upload")

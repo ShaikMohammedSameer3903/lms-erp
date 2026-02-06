@@ -5,6 +5,7 @@ import com.lms.erp.repository.LearningResourceRepository;
 import java.util.List;
 import java.util.Optional;
 import lombok.RequiredArgsConstructor;
+import org.springframework.lang.NonNull;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -22,7 +23,7 @@ public class LearningResourceService {
         return learningResourceRepository.findById(id);
     }
 
-    public void delete(LearningResource resource) {
+    public void delete(@NonNull LearningResource resource) {
         learningResourceRepository.delete(resource);
     }
 

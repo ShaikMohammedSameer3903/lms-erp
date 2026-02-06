@@ -15,6 +15,7 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Objects;
 import java.util.UUID;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
@@ -139,7 +140,7 @@ public class LibraryController {
     @PreAuthorize("hasAnyRole('ADMIN','SUPER_ADMIN')")
     public ResponseEntity<Void> delete(@PathVariable Long id) {
         LearningResource r = learningResourceService.findById(id).orElseThrow();
-        learningResourceService.delete(r);
+        learningResourceService.delete(Objects.requireNonNull(r));
         return ResponseEntity.noContent().build();
     }
 

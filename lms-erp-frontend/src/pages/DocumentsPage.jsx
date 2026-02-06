@@ -43,7 +43,7 @@ export default function DocumentsPage() {
                 <tr key={d.id} style={{ borderTop: '1px solid rgba(15,23,42,0.08)' }}>
                   <td style={{ padding: '8px 6px' }}>{d.name}</td>
                   <td style={{ padding: '8px 6px' }}>{d.type}</td>
-                  <td style={{ padding: '8px 6px' }}>{d.createdAt}</td>
+                  <td style={{ padding: '8px 6px' }}>{d.createdAt || '-'}</td>
                   <td style={{ padding: '8px 6px' }}>
                     <a className="btn btnSecondary" href={documentDownloadUrl(d.id)}>Download</a>
                   </td>

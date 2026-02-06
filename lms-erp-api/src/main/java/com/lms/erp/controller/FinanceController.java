@@ -13,6 +13,8 @@ import com.lms.erp.repository.FeeRepository;
 import com.lms.erp.repository.PaymentRepository;
 import com.lms.erp.repository.UserRepository;
 import com.lms.erp.service.FinanceService;
+import com.lms.erp.service.FinanceService.MyFeeDto;
+import com.lms.erp.service.FinanceService.PaymentDto;
 import jakarta.validation.Valid;
 import java.math.BigDecimal;
 import java.util.List;
@@ -56,20 +58,20 @@ public class FinanceController {
 
     @PostMapping("/assign")
     @PreAuthorize("hasAnyRole('FINANCE','ADMIN','SUPER_ADMIN')")
-    public ResponseEntity<List<Fee>> assign(@Valid @RequestBody AssignFeeRequest request) {
-        return ResponseEntity.ok(financeService.assignFeeToStudents(request.getStudentIds(), request.getFeeStructureId()));
+    public ResponseEntity<List<MyFeeDto>> assign(@Valid @RequestBody AssignFeeRequest request) {
+        return ResponseEntity.ok(financeService.assignFeeDtosToStudents(request.getStudentIds(), request.getFeeStructureId()));
     }
 
     @GetMapping("/my-fees")
     @PreAuthorize("hasAnyRole('STUDENT','ADMIN','SUPER_ADMIN')")
-    public ResponseEntity<List<Fee>> myFees(Authentication authentication) {
+    public ResponseEntity<List<MyFeeDto>> myFees(Authentication authentication) {
         User me = userRepository.findByEmail(authentication.getName()).orElseThrow();
-        return ResponseEntity.ok(financeService.myFees(me.getId()));
+        return ResponseEntity.ok(financeService.myFeeDtos(me.getId()));
     }
 
     @PostMapping("/refund/{paymentId}")
     @PreAuthorize("hasAnyRole('FINANCE','ADMIN','SUPER_ADMIN')")
-    public ResponseEntity<Payment> refund(@PathVariable Long paymentId) {
+    public ResponseEntity<PaymentDto> refund(@PathVariable Long paymentId) {
         Payment payment = paymentRepository.findById(paymentId).orElseThrow();
         payment.setStatus(PaymentStatus.REFUNDED);
 
@@ -77,7 +79,8 @@ public class FinanceController {
         fee.setStatus(FeeStatus.PENDING);
         feeRepository.save(fee);
 
-        return ResponseEntity.ok(paymentRepository.save(payment));
+        Payment saved = paymentRepository.save(payment);
+        return ResponseEntity.ok(PaymentDto.from(saved));
     }
 
     @GetMapping("/reports/summary")

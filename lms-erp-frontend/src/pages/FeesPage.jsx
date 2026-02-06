@@ -29,7 +29,7 @@ export default function FeesPage() {
       <div className="grid">
         {fees.map((f) => (
           <div key={f.id} className="card">
-            <div className="cardTitle">{f.feeStructure?.name || 'Fee'}</div>
+            <div className="cardTitle">{f.feeStructureName || 'Fee'}</div>
             <div className="cardValue">Semester: {f.semester}</div>
             <div className="cardValue">Amount: {f.amount}</div>
             <div className="cardValue">Status: {f.status}</div>
